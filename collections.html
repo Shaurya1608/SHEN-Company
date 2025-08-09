@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Collections - LUXE Premium Fashion</title>
+    <link rel="stylesheet" href="clothing-brand.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="cursor"></div>
+    
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <h2><a href="/" style="text-decoration: none; color: inherit;">LUXE</a></h2>
+            </div>
+            <div class="nav-menu">
+                <a href="/" class="nav-link">Home</a>
+                <a href="/collections" class="nav-link active">Collections</a>
+                <a href="/men" class="nav-link">Men</a>
+                <a href="/women" class="nav-link">Women</a>
+                <a href="/accessories" class="nav-link">Accessories</a>
+                <a href="/contact" class="nav-link">Contact</a>
+            </div>
+            <div class="nav-actions">
+                <div class="search-icon">🔍</div>
+                <div class="cart-icon">
+                    <span>🛍️</span>
+                    <span class="cart-count">0</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div id="main">
+        <!-- Collections Hero Section -->
+        <section class="collections-hero">
+            <div class="hero-content">
+                <h1 class="page-title">Our Collections</h1>
+                <p class="page-subtitle">Discover our curated fashion collections designed for the modern lifestyle</p>
+            </div>
+        </section>
+
+        <!-- Collections Grid -->
+        <section class="collections-section">
+            <div class="container">
+                <div class="collections-grid" id="collectionsGrid">
+                    <!-- Collections will be loaded here dynamically -->
+                    <div class="loading">Loading collections...</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Filter Section -->
+        <section class="filter-section">
+            <div class="container">
+                <div class="filter-controls">
+                    <button class="filter-btn active" data-category="all">All Collections</button>
+                    <button class="filter-btn" data-category="seasonal">Seasonal</button>
+                    <button class="filter-btn" data-category="streetwear">Streetwear</button>
+                    <button class="filter-btn" data-category="formal">Formal</button>
+                    <button class="filter-btn" data-category="denim">Denim</button>
+                    <button class="filter-btn" data-category="activewear">Activewear</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>LUXE</h3>
+                <p>Redefining fashion for the modern world.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/collections">Collections</a></li>
+                    <li><a href="/about">About</a></li>
+                    <li><a href="/contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Customer Care</h4>
+                <ul>
+                    <li><a href="#">Size Guide</a></li>
+                    <li><a href="#">Returns</a></li>
+                    <li><a href="#">Shipping</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Connect</h4>
+                <ul>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">Twitter</a></li>
+                    <li><a href="#">Facebook</a></li>
+                    <li><a href="#">Newsletter</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 LUXE. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="clothing-brand.js"></script>
+    <script>
+        // Collections page specific functionality
+        class CollectionsPage {
+            constructor() {
+                this.apiBase = 'http://localhost:5000/api';
+                this.init();
+            }
+
+            async init() {
+                await this.loadCollections();
+                this.setupFilters();
+            }
+
+            async loadCollections() {
+                try {
+                    console.log('Loading collections from API...');
+                    const response = await fetch(`${this.apiBase}/collections`);
+                    const data = await response.json();
+                    
+                    console.log('API Response:', data);
+                    
+                    if (data.status === 'success') {
+                        console.log('Collections data:', data.data);
+                        this.displayCollections(data.data);
+                    } else {
+                        throw new Error(data.message);
+                    }
+                } catch (error) {
+                    console.error('Error loading collections:', error);
+                    document.getElementById('collectionsGrid').innerHTML = 
+                        '<div class="error">Failed to load collections. Please try again later.</div>';
+                }
+            }
+
+            displayCollections(collections) {
+                const grid = document.getElementById('collectionsGrid');
+                
+                if (!collections || collections.length === 0) {
+                    grid.innerHTML = '<div class="no-collections">No collections available.</div>';
+                    return;
+                }
+
+                grid.innerHTML = collections.map(collection => `
+                    <div class="collection-card" data-category="${collection.category || 'all'}">
+                        <div class="collection-image">
+                            <img src="${collection.image}" alt="${collection.name}" loading="lazy">
+                        </div>
+                        <div class="collection-info">
+                            <h3 class="collection-name">${collection.name}</h3>
+                            <p class="collection-description">${collection.description}</p>
+                            <p class="collection-price">${collection.price}</p>
+                            <button class="view-collection-btn" onclick="window.location.href='/product?collection=${collection._id}'">
+                                View Collection
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            setupFilters() {
+                const filterBtns = document.querySelectorAll('.filter-btn');
+                const collectionCards = document.querySelectorAll('.collection-card');
+
+                filterBtns.forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        // Update active filter
+                        filterBtns.forEach(b => b.classList.remove('active'));
+                        btn.classList.add('active');
+
+                        // Filter collections
+                        const category = btn.dataset.category;
+                        
+                        collectionCards.forEach(card => {
+                            if (category === 'all' || card.dataset.category === category) {
+                                card.style.display = 'block';
+                            } else {
+                                card.style.display = 'none';
+                            }
+                        });
+                    });
+                });
+            }
+        }
+
+        // Initialize collections page
+        document.addEventListener('DOMContentLoaded', () => {
+            new CollectionsPage();
+        });
+    </script>
+
+    <style>
+        .collections-hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            padding: 120px 20px 80px;
+            margin-top: 80px;
+        }
+
+        .page-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .page-subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .collections-section {
+            padding: 80px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .collections-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .collection-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .collection-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .collection-image {
+            width: 100%;
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .collection-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .collection-card:hover .collection-image img {
+            transform: scale(1.05);
+        }
+
+        .collection-info {
+            padding: 25px;
+        }
+
+        .collection-name {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+
+        .collection-description {
+            color: #666;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .collection-price {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #e74c3c;
+            margin-bottom: 20px;
+        }
+
+        .view-collection-btn {
+            background: #2c3e50;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .view-collection-btn:hover {
+            background: #34495e;
+            transform: translateY(-2px);
+        }
+
+        .filter-section {
+            padding: 0 20px 60px;
+        }
+
+        .filter-controls {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .filter-btn {
+            background: transparent;
+            border: 2px solid #2c3e50;
+            color: #2c3e50;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: #2c3e50;
+            color: white;
+        }
+
+        .loading,
+        .error,
+        .no-collections {
+            text-align: center;
+            padding: 40px;
+            font-size: 1.2rem;
+            color: #666;
+            grid-column: 1 / -1;
+        }
+
+        .error {
+            color: #e74c3c;
+        }
+
+        .nav-link.active {
+            color: #e74c3c;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .page-title {
+                font-size: 2.5rem;
+            }
+            
+            .collections-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .filter-controls {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</body>
+</html>

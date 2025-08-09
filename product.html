@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details - LUXE</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <!-- Swiper -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+    
+    <link rel="stylesheet" href="product.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <a href="clothing-brand.html" class="brand-link">LUXE</a>
+            </div>
+            
+            <div class="nav-menu">
+                <a href="clothing-brand.html" class="nav-link">Home</a>
+                <a href="#collections" class="nav-link">Collections</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </div>
+            
+            <div class="nav-actions">
+                <button class="nav-btn search-btn">
+                    <i class="fas fa-search"></i>
+                </button>
+                <button class="nav-btn cart-btn" onclick="toggleCart()">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count" id="cart-count">0</span>
+                </button>
+                <button class="nav-btn menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <section class="breadcrumb">
+        <div class="container">
+            <div class="breadcrumb-nav">
+                <a href="clothing-brand.html">Home</a>
+                <span>/</span>
+                <a href="#" id="breadcrumb-collection">Collections</a>
+                <span>/</span>
+                <span id="breadcrumb-product">Product</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Details -->
+    <section class="product-details">
+        <div class="container">
+            <div class="product-layout">
+                <!-- Product Images -->
+                <div class="product-images">
+                    <div class="main-image-container">
+                        <div class="image-zoom-container">
+                            <img id="main-product-image" src="" alt="Product Image" class="main-image">
+                            <div class="zoom-lens"></div>
+                        </div>
+                        <div class="image-navigation">
+                            <button class="nav-btn prev-btn">
+                                <i class="fas fa-chevron-left"></i>
+                            </button>
+                            <button class="nav-btn next-btn">
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="thumbnail-container">
+                        <div class="swiper thumbnail-swiper">
+                            <div class="swiper-wrapper" id="thumbnail-wrapper">
+                                <!-- Thumbnails will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Information -->
+                <div class="product-info">
+                    <div class="product-header">
+                        <div class="product-category" id="product-category">Loading...</div>
+                        <h1 class="product-title" id="product-title">Product Name</h1>
+                        <div class="product-rating">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                            <span class="rating-text">(4.5) 127 reviews</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price" id="product-price">$0.00</span>
+                            <span class="original-price" id="original-price" style="display: none;">$0.00</span>
+                        </div>
+                    </div>
+
+                    <div class="product-description">
+                        <p id="product-description">Loading product description...</p>
+                    </div>
+
+                    <!-- Product Options -->
+                    <div class="product-options">
+                        <!-- Color Selection -->
+                        <div class="option-group" id="color-group" style="display: none;">
+                            <label class="option-label">Color</label>
+                            <div class="color-options" id="color-options">
+                                <!-- Colors will be loaded here -->
+                            </div>
+                        </div>
+
+                        <!-- Size Selection -->
+                        <div class="option-group" id="size-group" style="display: none;">
+                            <label class="option-label">Size</label>
+                            <div class="size-options" id="size-options">
+                                <!-- Sizes will be loaded here -->
+                            </div>
+                        </div>
+
+                        <!-- Quantity -->
+                        <div class="option-group">
+                            <label class="option-label">Quantity</label>
+                            <div class="quantity-selector">
+                                <button class="qty-btn minus-btn" onclick="updateQuantity(-1)">-</button>
+                                <input type="number" class="qty-input" id="quantity" value="1" min="1" max="10">
+                                <button class="qty-btn plus-btn" onclick="updateQuantity(1)">+</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="product-actions">
+                        <button class="action-btn add-to-cart-btn" id="add-to-cart-btn" onclick="addToCart()">
+                            <i class="fas fa-shopping-bag"></i>
+                            <span>Add to Cart</span>
+                        </button>
+                        <button class="action-btn wishlist-btn">
+                            <i class="far fa-heart"></i>
+                        </button>
+                        <button class="action-btn share-btn">
+                            <i class="fas fa-share-alt"></i>
+                        </button>
+                    </div>
+
+                    <!-- Product Features -->
+                    <div class="product-features">
+                        <div class="feature-item">
+                            <i class="fas fa-truck"></i>
+                            <div class="feature-text">
+                                <strong>Free Shipping</strong>
+                                <span>On orders over $100</span>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-undo"></i>
+                            <div class="feature-text">
+                                <strong>30-Day Returns</strong>
+                                <span>Hassle-free returns</span>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-shield-alt"></i>
+                            <div class="feature-text">
+                                <strong>Secure Payment</strong>
+                                <span>100% secure checkout</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Details Tabs -->
+    <section class="product-tabs">
+        <div class="container">
+            <div class="tabs-header">
+                <button class="tab-btn active" data-tab="description">Description</button>
+                <button class="tab-btn" data-tab="specifications">Specifications</button>
+                <button class="tab-btn" data-tab="reviews">Reviews (127)</button>
+                <button class="tab-btn" data-tab="shipping">Shipping</button>
+            </div>
+            
+            <div class="tabs-content">
+                <div class="tab-panel active" id="description-panel">
+                    <div class="panel-content">
+                        <h3>Product Description</h3>
+                        <p id="detailed-description">Loading detailed description...</p>
+                        
+                        <h4>Features</h4>
+                        <ul id="product-features-list">
+                            <li>Premium quality materials</li>
+                            <li>Modern design aesthetic</li>
+                            <li>Comfortable fit</li>
+                            <li>Versatile styling options</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="tab-panel" id="specifications-panel">
+                    <div class="panel-content">
+                        <h3>Specifications</h3>
+                        <div class="spec-table">
+                            <div class="spec-row">
+                                <span class="spec-label">Material</span>
+                                <span class="spec-value">Premium Cotton Blend</span>
+                            </div>
+                            <div class="spec-row">
+                                <span class="spec-label">Care Instructions</span>
+                                <span class="spec-value">Machine wash cold, tumble dry low</span>
+                            </div>
+                            <div class="spec-row">
+                                <span class="spec-label">Origin</span>
+                                <span class="spec-value">Designed in USA</span>
+                            </div>
+                            <div class="spec-row">
+                                <span class="spec-label">Fit</span>
+                                <span class="spec-value">True to size</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tab-panel" id="reviews-panel">
+                    <div class="panel-content">
+                        <div class="reviews-summary">
+                            <div class="average-rating">
+                                <span class="rating-number">4.5</span>
+                                <div class="rating-stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                </div>
+                                <span class="review-count">Based on 127 reviews</span>
+                            </div>
+                        </div>
+                        
+                        <div class="reviews-list">
+                            <div class="review-item">
+                                <div class="reviewer-info">
+                                    <div class="reviewer-avatar">S</div>
+                                    <div class="reviewer-details">
+                                        <h4>Sarah M.</h4>
+                                        <div class="review-rating">
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <p class="review-text">"Absolutely love this piece! The quality is exceptional and the fit is perfect. Highly recommend!"</p>
+                                <span class="review-date">2 weeks ago</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tab-panel" id="shipping-panel">
+                    <div class="panel-content">
+                        <h3>Shipping Information</h3>
+                        <div class="shipping-options">
+                            <div class="shipping-option">
+                                <h4>Standard Shipping</h4>
+                                <p>5-7 business days | Free on orders over $100</p>
+                            </div>
+                            <div class="shipping-option">
+                                <h4>Express Shipping</h4>
+                                <p>2-3 business days | $15.99</p>
+                            </div>
+                            <div class="shipping-option">
+                                <h4>Overnight Shipping</h4>
+                                <p>Next business day | $29.99</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Related Products -->
+    <section class="related-products">
+        <div class="container">
+            <div class="section-header">
+                <h2>You might also like</h2>
+                <p>Discover more from our collection</p>
+            </div>
+            
+            <div class="products-grid" id="related-products-grid">
+                <!-- Related products will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h3>Shopping Cart</h3>
+            <button class="close-cart" onclick="toggleCart()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <div class="cart-content">
+            <div class="cart-items" id="cart-items">
+                <!-- Cart items will be loaded here -->
+            </div>
+            
+            <div class="cart-empty" id="cart-empty" style="display: none;">
+                <i class="fas fa-shopping-bag"></i>
+                <p>Your cart is empty</p>
+                <a href="clothing-brand.html" class="continue-shopping">Continue Shopping</a>
+            </div>
+        </div>
+        
+        <div class="cart-footer">
+            <div class="cart-total">
+                <div class="total-line">
+                    <span>Subtotal:</span>
+                    <span id="cart-subtotal">$0.00</span>
+                </div>
+                <div class="total-line final">
+                    <span>Total:</span>
+                    <span id="cart-total">$0.00</span>
+                </div>
+            </div>
+            <button class="checkout-btn">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <!-- Cart Overlay -->
+    <div class="cart-overlay" onclick="toggleCart()"></div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loading-overlay">
+        <div class="loading-spinner">
+            <div class="spinner"></div>
+            <p>Loading product...</p>
+        </div>
+    </div>
+
+    <!-- Success Animation -->
+    <div class="success-animation" id="success-animation">
+        <div class="success-circle">
+            <i class="fas fa-check"></i>
+        </div>
+        <p>Added to cart!</p>
+    </div>
+
+    <script src="product.js"></script>
+</body>
+</html>
+

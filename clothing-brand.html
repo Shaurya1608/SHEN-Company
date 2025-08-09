@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUXE - Premium Fashion</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/locomotive-scroll@3.5.4/dist/locomotive-scroll.css">
+    <link rel="stylesheet" href="clothing-brand.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="cursor"></div>
+    <div id="fixed-product-image"></div>
+    
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <h2>LUXE</h2>
+            </div>
+            <div class="nav-menu">
+                <a href="/" class="nav-link">Home</a>
+                <a href="/collections" class="nav-link">Collections</a>
+                <a href="/men" class="nav-link">Men</a>
+                <a href="/women" class="nav-link">Women</a>
+                <a href="/accessories" class="nav-link">Accessories</a>
+                <a href="/contact" class="nav-link">Contact</a>
+            </div>
+            <div class="nav-actions">
+                <div class="search-icon">🔍</div>
+                <div class="cart-icon">
+                    <span>🛍️</span>
+                    <span class="cart-count">0</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div id="main">
+        <!-- Hero Section -->
+        <section id="hero" class="page">
+            <div class="hero-background">
+                <div class="floating-element elem1"></div>
+                <div class="floating-element elem2"></div>
+                <div class="floating-element elem3"></div>
+            </div>
+            
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1 class="hero-title">
+                        <span class="line">REDEFINE</span>
+                        <span class="line">YOUR</span>
+                        <span class="line">STYLE</span>
+                    </h1>
+                    <p class="hero-subtitle">Premium clothing that speaks your language. Crafted with precision, designed for the modern individual.</p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary">Shop Now</button>
+                        <button class="btn btn-secondary">Explore Collections</button>
+                    </div>
+                </div>
+                
+                <div class="hero-image">
+                    <div class="image-container">
+                        <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800" alt="Fashion Model" id="hero-main-image">
+                        <div class="image-overlay"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="scroll-indicator">
+                <div class="scroll-line"></div>
+                <span>Scroll to explore</span>
+            </div>
+        </section>
+
+        <!-- Featured Collections -->
+        <section id="collections" class="page">
+            <div class="section-header">
+                <div class="section-dot"></div>
+                <h2>FEATURED COLLECTIONS</h2>
+            </div>
+            
+            <div class="collections-grid">
+                <div class="collection-item" data-image="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=800">
+                    <div class="collection-overlay"></div>
+                    <div class="collection-content">
+                        <h3>SPRING ESSENTIALS</h3>
+                        <p>Fresh starts, bold statements</p>
+                        <span class="collection-price">From $89</span>
+                    </div>
+                </div>
+                
+                <div class="collection-item" data-image="https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=800">
+                    <div class="collection-overlay"></div>
+                    <div class="collection-content">
+                        <h3>URBAN STREETWEAR</h3>
+                        <p>City vibes, comfort first</p>
+                        <span class="collection-price">From $129</span>
+                    </div>
+                </div>
+                
+                <div class="collection-item" data-image="https://images.unsplash.com/photo-1445205170230-053b83016050?w=800">
+                    <div class="collection-overlay"></div>
+                    <div class="collection-content">
+                        <h3>FORMAL ELEGANCE</h3>
+                        <p>Sophistication redefined</p>
+                        <span class="collection-price">From $199</span>
+                    </div>
+                </div>
+                
+                <div class="collection-item" data-image="https://images.unsplash.com/photo-1428790031246-698d71b6fe46?w=800">
+                    <div class="collection-overlay"></div>
+                    <div class="collection-content">
+                        <h3>SUMMER BREEZE</h3>
+                        <p>Light, airy, effortless</p>
+                        <span class="collection-price">From $69</span>
+                    </div>
+                </div>
+                
+                <div class="collection-item" data-image="https://images.unsplash.com/photo-1566479179817-c5e05dca95c8?w=800">
+                    <div class="collection-overlay"></div>
+                    <div class="collection-content">
+                        <h3>DENIM CLASSICS</h3>
+                        <p>Timeless, versatile, iconic</p>
+                        <span class="collection-price">From $149</span>
+                    </div>
+                </div>
+                
+                <div class="collection-item" data-image="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=800">
+                    <div class="collection-overlay"></div>
+                    <div class="collection-content">
+                        <h3>ACTIVEWEAR</h3>
+                        <p>Performance meets style</p>
+                        <span class="collection-price">From $89</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Brand Story -->
+        <section id="about" class="page">
+            <div class="about-container">
+                <div class="about-content">
+                    <div class="about-text">
+                        <h2>CRAFTED FOR THE EXTRAORDINARY</h2>
+                        <p class="about-description">
+                            At LUXE, we believe fashion is more than just clothing—it's a statement of who you are. 
+                            Every piece in our collection is meticulously designed and crafted to embody sophistication, 
+                            comfort, and timeless style.
+                        </p>
+                        <div class="about-stats">
+                            <div class="stat-item">
+                                <h3>10K+</h3>
+                                <p>Happy Customers</p>
+                            </div>
+                            <div class="stat-item">
+                                <h3>500+</h3>
+                                <p>Unique Designs</p>
+                            </div>
+                            <div class="stat-item">
+                                <h3>5★</h3>
+                                <p>Average Rating</p>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary">Our Story</button>
+                    </div>
+                    
+                    <div class="about-image">
+                        <div class="image-grid">
+                            <img src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=400" alt="Fashion Design" class="grid-img img1">
+                            <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=400" alt="Clothing Detail" class="grid-img img2">
+                            <img src="https://images.unsplash.com/photo-1445205170230-053b83016050?w=400" alt="Fashion Model" class="grid-img img3">
+                        </div>
+                    </div>
+                </div>
+                <div class="floating-text">FASHION</div>
+            </div>
+        </section>
+
+        <!-- Newsletter Section -->
+        <section id="newsletter" class="page">
+            <div class="newsletter-container">
+                <div class="newsletter-content">
+                    <h2>STAY IN STYLE</h2>
+                    <p>Be the first to know about new collections, exclusive offers, and fashion insights.</p>
+                    <div class="newsletter-form">
+                        <input type="email" placeholder="Enter your email address" class="email-input">
+                        <button class="btn btn-primary">Subscribe</button>
+                    </div>
+                    <div class="social-links">
+                        <a href="#" class="social-link">Instagram</a>
+                        <a href="#" class="social-link">Twitter</a>
+                        <a href="#" class="social-link">Facebook</a>
+                        <a href="#" class="social-link">Pinterest</a>
+                    </div>
+                </div>
+                <div class="newsletter-visual">
+                    <div class="visual-element"></div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer id="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>LUXE</h3>
+                <p>Redefining fashion for the modern world.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/collections">Collections</a></li>
+                    <li><a href="/about">About</a></li>
+                    <li><a href="/contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Customer Care</h4>
+                <ul>
+                    <li><a href="#">Size Guide</a></li>
+                    <li><a href="#">Returns</a></li>
+                    <li><a href="#">Shipping</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Connect</h4>
+                <ul>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">Twitter</a></li>
+                    <li><a href="#">Facebook</a></li>
+                    <li><a href="#">Newsletter</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 LUXE. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/locomotive-scroll@3.5.4/dist/locomotive-scroll.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
+    <script src="clothing-brand.js"></script>
+</body>
+</html>
